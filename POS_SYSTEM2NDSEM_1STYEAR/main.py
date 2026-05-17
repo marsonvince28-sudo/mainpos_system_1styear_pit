@@ -5,10 +5,10 @@ import json
 import os
 
 # ---------- Data Storage ----------
-DATA_FILE = "pos_data.json"
+DATA_FILE = "pos_data.txt"
 
 def load_data():
-    """Load data from JSON file"""
+    """Load data from text file"""
     if os.path.exists(DATA_FILE):
         try:
             with open(DATA_FILE, 'r') as f:
@@ -18,7 +18,7 @@ def load_data():
     return {"users": {}, "products": [], "transactions": []}
 
 def save_data(data):
-    """Save data to JSON file"""
+    """Save data to text file"""
     with open(DATA_FILE, 'w') as f:
         json.dump(data, f, indent=2)
 
